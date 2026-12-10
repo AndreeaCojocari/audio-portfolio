@@ -1,0 +1,115 @@
+
+:root {
+  --bg-1: #34112d;
+  --bg-2: #1f1d39;
+  --bg-3: #761d63;
+  --accent: #f6f3fd;
+  --accent-2: #f39dec;
+  --text: #fffffe;
+  --muted: #bea7b9;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --radius: 16px;
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+/*box01 */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(248, 204, 204, 0.4);
+}
+
+
+.header-box {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+
+.header-box h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.header-box h4 {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.header-box p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+
+.track-box {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.track-box:last-child { margin-bottom: 0; }
+
+.track-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(245, 140, 233, 0.25);
+}
+
+.track-box h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+audio {
+  width: 100%;
+  height: 44px;
+  outline: none;
+}
+
+
+audio::-webkit-media-controls-panel {
+  background-color: rgba(243, 199, 240, 0.9);
+  border-radius: 10px;
+}
+
+/* play button  */
+@media (max-width: 480px) {
+  body { padding: 1rem 0.75rem; }
+  .container { padding: 1.25rem; border-radius: 18px; }
+  .header-box { padding: 1.5rem 1rem; }
+  .track-box { padding: 1.25rem 1.25rem; }
+  .track-box h2 { font-size: 1.05rem; }
+}
